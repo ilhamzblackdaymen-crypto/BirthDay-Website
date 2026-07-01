@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday ♥ Untuk Kamu yang Spesial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Editable configuration is exposed as data attributes for easy customization -->
+    <div id="app" data-recipient-name="Kamu">
+      <!-- Floating hearts / sparkle overlay used across sections -->
+      <div class="global-fx" id="globalFx" aria-hidden="true"></div>
+
+      <!-- ============ MUSIC PLAYER (persists across all sections) ============ -->
+      <audio id="bgMusic" loop preload="none">
+        <source src="assets/music/birthday-song.mp3" type="audio/mpeg" />
+      </audio>
+      <button
+        class="music-toggle"
+        id="musicToggle"
+        aria-label="Toggle music"
+        aria-pressed="false"
+      >
+        <span class="music-icon">♪</span>
+        <span class="music-bars"><i></i><i></i><i></i></span>
+      </button>
+
+      <!-- Progress dots -->
+      <nav class="section-dots" id="sectionDots" aria-hidden="true"></nav>
+
+      <!-- ======================================================= -->
+      <!-- 1. OPENING SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-opening" data-screen="0">
+        <div class="bg-clouds"></div>
+        <div class="balloons-field" aria-hidden="true">
+          <span class="balloon b1"></span>
+          <span class="balloon b2"></span>
+          <span class="balloon b3"></span>
+          <span class="balloon b4"></span>
+          <span class="balloon b5"></span>
+          <span class="balloon b6"></span>
+        </div>
+        <div class="hearts-field" aria-hidden="true">
+          <span class="mini-heart h1">♥</span>
+          <span class="mini-heart h2">♥</span>
+          <span class="mini-heart h3">♥</span>
+          <span class="mini-heart h4">♥</span>
+          <span class="mini-heart h5">♥</span>
+        </div>
+
+        <div class="opening-content">
+          <h1 class="script-title fade-slide">Happy<br />Birthday!</h1>
+          <p class="subtitle fade-slide delay-1">
+            Untuk <span class="recipient-name">Kamu</span> yang Spesial ♥
+          </p>
+
+          <div class="gift-wrap fade-slide delay-2">
+            <div class="gift-box" id="giftBox">
+              <div class="gift-lid"></div>
+              <div class="gift-base"></div>
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-bow"><span></span><span></span></div>
+              <div class="gift-glow"></div>
+            </div>
+            <div class="gift-platform"></div>
+          </div>
+
+          <button class="btn btn-primary fade-slide delay-3" id="openBtn">
+            Klik untuk Membuka
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 2. GREETING / SURPRISE SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-greeting" data-screen="1">
+        <div class="bg-clouds bg-clouds--alt"></div>
+        <div class="balloons-field" aria-hidden="true">
+          <span class="balloon b2 pos-right"></span>
+          <span class="balloon b4 pos-right2"></span>
+          <span class="balloon b6 pos-right3"></span>
+        </div>
+
+        <div class="card-panel fade-in-up">
+          <h2 class="section-heading">Selamat Ulang Tahun!</h2>
+          <p class="section-text">
+            Semoga hari ini menjadi hari<br />paling bahagia untukmu ♥
+          </p>
+          <button class="btn btn-primary" data-goto="2">Lanjutkan</button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 3. GALLERY SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-gallery" data-screen="2">
+        <div class="bg-clouds"></div>
+        <div class="petals-field" aria-hidden="true">
+          <span class="petal p1">❀</span>
+          <span class="petal p2">❀</span>
+          <span class="petal p3">❀</span>
+        </div>
+
+        <div class="gallery-panel fade-in-up">
+          <h2 class="section-heading small">Kenangan Kita ♥</h2>
+
+          <div class="gallery-track-wrap">
+            <button
+              class="gallery-nav prev"
+              id="galPrev"
+              aria-label="Foto sebelumnya"
+            >
+              &#10094;
+            </button>
+            <div class="gallery-track" id="galleryTrack">
+              <!-- polaroids injected by JS -->
+            </div>
+            <button
+              class="gallery-nav next"
+              id="galNext"
+              aria-label="Foto berikutnya"
+            >
+              &#10095;
+            </button>
+          </div>
+
+          <div class="gallery-dots" id="galleryDots"></div>
+
+          <button class="btn btn-primary btn-block" data-goto="3">
+            Lanjutkan
+          </button>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+          <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">
+            &times;
+          </button>
+          <img
+            class="lightbox-img"
+            id="lightboxImg"
+            src=""
+            alt="Foto kenangan"
+          />
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 4. LETTER SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-letter" data-screen="3">
+        <div class="bg-clouds bg-clouds--alt"></div>
+
+        <div class="letter-stage">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter" id="envelopeLetter">
+              <p class="letter-greeting">
+                Hai <span class="recipient-name">Kamu</span>,
+              </p>
+              <p class="letter-body" id="typedLetter"></p>
+              <p class="letter-signoff">With all my love ♥</p>
+              <button class="btn btn-primary btn-small" id="closeLetterBtn">
+                Tutup Surat
+              </button>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-seal" id="envelopeSeal">♥</div>
+          </div>
+          <p class="envelope-hint" id="envelopeHint">
+            Ketuk amplop untuk membuka surat ✦
+          </p>
+          <button
+            class="btn btn-primary"
+            data-goto="4"
+            id="letterContinueBtn"
+            disabled
+          >
+            Lanjutkan
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 5. COUNTDOWN SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-countdown" data-screen="4">
+        <div class="bg-clouds"></div>
+        <div
+          class="confetti-field"
+          aria-hidden="true"
+          id="countdownConfetti"
+        ></div>
+
+        <div class="countdown-panel fade-in-up">
+          <h2 class="section-heading small">Menuju Hari Spesial ♥</h2>
+
+          <div class="countdown-grid">
+            <div class="countdown-card">
+              <span class="countdown-number" id="cdDays">00</span>
+              <span class="countdown-label">Hari</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-number" id="cdHours">00</span>
+              <span class="countdown-label">Jam</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-number" id="cdMinutes">00</span>
+              <span class="countdown-label">Menit</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-number" id="cdSeconds">00</span>
+              <span class="countdown-label">Detik</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" data-goto="5">Lanjutkan</button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 6. SURPRISE BUTTON SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-surprise" data-screen="5">
+        <div class="bg-clouds bg-clouds--alt"></div>
+        <div
+          class="confetti-field"
+          id="surpriseConfetti"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="balloons-field surprise-balloons"
+          id="surpriseBalloons"
+          aria-hidden="true"
+        ></div>
+
+        <div class="surprise-panel fade-in-up">
+          <p class="surprise-lead">Klik tombol di bawah ini ♥</p>
+
+          <button class="surprise-btn" id="surpriseBtn">
+            <span>KLIK<br />AKU!</span>
+          </button>
+
+          <p class="surprise-sub">Siap untuk kejutan? 😉</p>
+
+          <p class="surprise-wish" id="surpriseWish"></p>
+
+          <button class="btn btn-primary" data-goto="6">Lanjutkan</button>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- 7. CLOSING SECTION -->
+      <!-- ======================================================= -->
+      <section class="screen" id="screen-closing" data-screen="6">
+        <div class="closing-bg"></div>
+        <div class="candles-field" aria-hidden="true">
+          <span class="candle c1"><i class="flame"></i></span>
+          <span class="candle c2"><i class="flame"></i></span>
+          <span class="candle c3"><i class="flame"></i></span>
+          <span class="candle c4"><i class="flame"></i></span>
+          <span class="candle c5"><i class="flame"></i></span>
+        </div>
+        <div class="closing-content fade-in-up">
+          <h2 class="script-title small">Terima Kasih ♥</h2>
+          <p class="closing-text">
+            Sudah menjadi bagian terindah<br />dalam hidupku
+          </p>
+          <button class="btn btn-primary" id="restartBtn">
+            Kembali ke Awal
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
